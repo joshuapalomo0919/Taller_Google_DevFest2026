@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import useGoogle from '../contex/useGoogle';
-import { menu } from '../data/evento';
+import useGoogle from '../../contex/useGoogle';
+import { menu } from '../../data/evento';
 import './BotonesScroll.css';
 
 function BotonesScroll() {

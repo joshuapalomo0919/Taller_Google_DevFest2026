@@ -1,4 +1,4 @@
-import { evento, portada } from '../data/evento';
+import { evento, portada } from '../../data/evento';
 import './InicioGoogle.css';
 
 function Icono({ nombre }: { nombre: 'fecha' | 'hora' | 'lugar' | 'organiza' }) {

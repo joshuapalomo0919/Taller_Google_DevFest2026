@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { galeria } from '../data/evento';
+import { galeria } from '../../data/evento';
 import './Galeria.css';
 
 function Galeria() {

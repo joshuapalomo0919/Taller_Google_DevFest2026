@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { conferencias } from '../data/conferencias';
+import { conferencias } from '../../data/conferencias';
 import Carrusel from './Carrusel';
 import './Conferencias.css';
 

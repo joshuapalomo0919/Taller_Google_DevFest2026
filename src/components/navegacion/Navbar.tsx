@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import useGoogle from '../contex/useGoogle';
-import { menu } from '../data/evento';
+import useGoogle from '../../contex/useGoogle';
+import { menu } from '../../data/evento';
 import AcordeonTema from './AcordeonTema';
 import './Navbar.css';
 

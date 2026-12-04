@@ -1,4 +1,4 @@
-import { conclusion } from '../data/evento';
+import { conclusion } from '../../data/evento';
 import './Conclusion.css';
 
 const colores = ['azul', 'rojo', 'amarillo', 'verde'] as const;

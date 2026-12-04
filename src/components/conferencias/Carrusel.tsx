@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import type { Imagen } from '../data/conferencias';
+import type { Imagen } from '../../data/conferencias';
 import './Carrusel.css';
 
 interface CarruselProps {

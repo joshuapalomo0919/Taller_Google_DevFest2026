@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
-import { type Tema } from '../contex/google-context';
-import useGoogle from '../contex/useGoogle';
+import { type Tema } from '../../contex/google-context';
+import useGoogle from '../../contex/useGoogle';
 import './AcordeonTema.css';
 
 const opciones: { valor: Tema; etiqueta: string }[] = [
-  { valor: 'claro', etiqueta: 'Claro' },
   { valor: 'oscuro', etiqueta: 'Oscuro' },
+  { valor: 'claro', etiqueta: 'Claro' },
   { valor: 'auto', etiqueta: 'Automático' },
 ];
 

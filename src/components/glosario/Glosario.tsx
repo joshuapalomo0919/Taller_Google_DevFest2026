@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { glosario } from '../data/glosario';
+import { glosario } from '../../data/glosario';
 import './Glosario.css';
 
 const filtros = [

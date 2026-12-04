@@ -1,4 +1,4 @@
-import { evento } from '../data/evento';
+import { evento } from '../../data/evento';
 import './Footer.css';
 
 function Footer() {
