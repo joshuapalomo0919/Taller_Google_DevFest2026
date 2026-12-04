@@ -1,0 +1,288 @@
+.galeria__encabezado {
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.galeria__sobrelinea {
+  margin-bottom: 0.5rem;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.galeria__encabezado h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.galeria__encabezado > p:last-child {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+.galeria__cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.galeria__tarjeta,
+.galeria__pendiente {
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+}
+
+.galeria__tarjeta {
+  padding: 3px;
+  background: var(--gemini-gradient);
+  background-size: 300% 100%;
+  animation: arcoiris 14s linear infinite;
+  cursor: zoom-in;
+}
+
+.galeria__tarjeta img {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius-m) - 3px);
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+.galeria__pendiente {
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: calc(1rem - 3px);
+  background:
+    radial-gradient(ellipse at 10% 10%, rgb(66 133 244 / 18%), transparent 42%) padding-box,
+    radial-gradient(ellipse at 90% 90%, rgb(52 168 83 / 17%), transparent 42%) padding-box,
+    linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+    var(--gemini-gradient) border-box;
+  background-size: auto, auto, auto, 300% 100%;
+  animation: arcoiris 14s linear infinite;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.galeria__pendiente-boton {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.galeria__pendiente-boton strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.galeria__pendiente strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .galeria__tarjeta:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.galeria__visor {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: visible;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.galeria__visor::backdrop {
+  background: rgb(9 12 20 / 54%);
+  backdrop-filter: blur(7px);
+  animation: galeria-visor-fondo 300ms ease both;
+}
+
+.galeria__visor-contenido {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  padding: 1rem;
+  animation: galeria-visor-entrada 320ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.galeria__visor-contenido::before {
+  position: absolute;
+  z-index: -1;
+  inset: -3rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 18% 25%, rgb(66 133 244 / 62%), transparent 43%),
+    radial-gradient(ellipse at 78% 32%, rgb(155 114 203 / 56%), transparent 42%),
+    radial-gradient(ellipse at 55% 78%, rgb(52 168 83 / 46%), transparent 43%),
+    radial-gradient(ellipse at 82% 78%, rgb(234 67 53 / 42%), transparent 40%);
+  content: '';
+  filter: blur(32px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: galeria-aurora 9s ease-in-out infinite alternate;
+}
+
+.galeria__visor-imagen {
+  max-width: 100%;
+  max-height: calc(92dvh - 5rem);
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gemini-gradient) border-box;
+  object-fit: contain;
+}
+
+.galeria__visor-pendiente {
+  display: flex;
+  width: min(80vw, 720px);
+  min-height: 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-m);
+  background:
+    radial-gradient(ellipse at 18% 25%, rgb(66 133 244 / 19%), transparent 40%) padding-box,
+    radial-gradient(ellipse at 82% 72%, rgb(217 101 112 / 17%), transparent 40%) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--gemini-gradient) border-box;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.galeria__visor-pendiente strong {
+  color: var(--text);
+}
+
+.galeria__visor-contenido p {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+}
+
+.galeria__cerrar,
+.galeria__navegacion {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(19 19 20 / 72%);
+  color: white;
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.galeria__cerrar {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.galeria__navegacion {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.galeria__navegacion--anterior {
+  left: 0.75rem;
+}
+
+.galeria__navegacion--siguiente {
+  right: 0.75rem;
+}
+
+@keyframes galeria-visor-entrada {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes galeria-visor-fondo {
+  from {
+    background: rgb(9 12 20 / 0%);
+  }
+  to {
+    background: rgb(9 12 20 / 54%);
+  }
+}
+
+@keyframes galeria-aurora {
+  from {
+    transform: translate3d(-1.5%, 1%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(1.5%, -1%, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 560px) {
+  .galeria__cuadricula {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  }
+
+  .galeria__visor-contenido {
+    padding: 0.5rem;
+  }
+
+  .galeria__visor-contenido::before {
+    inset: -1.5rem;
+  }
+
+  .galeria__navegacion--anterior {
+    left: 0.25rem;
+  }
+
+  .galeria__navegacion--siguiente {
+    right: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria__tarjeta,
+  .galeria__pendiente,
+  .galeria__tarjeta img,
+  .galeria__visor::backdrop,
+  .galeria__visor-contenido,
+  .galeria__visor-contenido::before {
+    transition: none;
+    animation: none;
+  }
+}

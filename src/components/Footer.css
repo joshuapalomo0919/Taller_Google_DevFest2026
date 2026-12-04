@@ -1,0 +1,42 @@
+.footer {
+  position: relative;
+  margin-top: 2rem;
+  padding: 2rem 1rem max(2rem, env(safe-area-inset-bottom));
+  background: var(--surface);
+  text-align: center;
+}
+
+.footer__arcoiris {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gemini-gradient);
+  background-size: 300% 100%;
+  animation: arcoiris 14s linear infinite;
+}
+
+.footer__contenido a {
+  display: inline-block;
+  color: var(--text);
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer__contenido a:hover {
+  color: var(--link);
+}
+
+.footer__contenido p {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__arcoiris {
+    animation: none;
+  }
+}

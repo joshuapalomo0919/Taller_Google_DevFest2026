@@ -1,0 +1,106 @@
+.apariencia {
+  position: relative;
+}
+
+.apariencia__disparador {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.apariencia__disparador:hover {
+  background: var(--surface-2);
+}
+
+.apariencia__chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms ease;
+}
+
+.apariencia__disparador[aria-expanded='true'] .apariencia__chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.apariencia__envoltura {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms ease;
+}
+
+.apariencia__envoltura--abierta {
+  grid-template-rows: 1fr;
+}
+
+.apariencia__opciones {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.apariencia__leyenda {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.apariencia__opcion {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.apariencia__opcion:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.apariencia__opcion input {
+  accent-color: var(--google-blue);
+}
+
+@media (min-width: 860px) {
+  .apariencia__envoltura {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 20;
+    width: 190px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  }
+
+  .apariencia__envoltura--abierta {
+    padding: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apariencia__chevron,
+  .apariencia__envoltura {
+    transition: none;
+  }
+}

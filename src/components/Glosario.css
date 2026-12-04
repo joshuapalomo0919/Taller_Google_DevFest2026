@@ -1,0 +1,141 @@
+.glosario__encabezado {
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+.glosario__sobrelinea {
+  margin-bottom: 0.5rem;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.glosario__encabezado h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.glosario__encabezado > p:last-child {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+.glosario__buscador {
+  display: grid;
+  max-width: 680px;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.glosario__buscador input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.glosario__buscador input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.glosario__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.glosario__filtro {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.glosario__filtro--activo,
+.glosario__filtro:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.glosario__contador {
+  margin: 1.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.glosario__cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.glosario__tarjeta {
+  min-width: 0;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.glosario__tarjeta h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+}
+
+.glosario__tarjeta p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.glosario__relaciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.glosario__conferencia {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.glosario__conferencia--1 {
+  background: var(--google-blue);
+}
+
+.glosario__conferencia--2 {
+  background: #b3261e;
+}
+
+.glosario__conferencia--3 {
+  background: var(--google-yellow);
+  color: #202124;
+}
+
+.glosario__conferencia--4 {
+  background: #137333;
+}
+
+.glosario__vacio {
+  padding: 2rem 0;
+  color: var(--text-muted);
+}

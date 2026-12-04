@@ -1,0 +1,199 @@
+.inicio-google {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(820px, calc(100dvh - var(--nav-h, 64px)));
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 4vh, 3.5rem) clamp(1rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.inicio-google__halo {
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 23% 36%, rgb(66 133 244 / 19%), transparent 34%),
+    radial-gradient(ellipse at 73% 28%, rgb(217 101 112 / 15%), transparent 31%),
+    radial-gradient(ellipse at 56% 77%, rgb(52 168 83 / 14%), transparent 33%),
+    radial-gradient(ellipse at 88% 73%, rgb(251 188 4 / 13%), transparent 25%);
+  filter: blur(26px);
+  animation: inicio-google-halo 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.inicio-google__contenido {
+  width: min(100%, 1050px);
+  margin-inline: auto;
+}
+
+.inicio-google__organizador {
+  margin: 0 0 0.5rem;
+  color: var(--link, #1a73e8);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.inicio-google__titulo {
+  max-width: 28ch;
+  margin: 0 auto;
+  background: var(--gemini-text-gradient);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-titulo, system-ui, sans-serif);
+  font-size: clamp(2.2rem, 4.7vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.inicio-google__bajada {
+  max-width: 65ch;
+  margin: 0.75rem auto 0;
+  color: var(--text-muted, #5f6368);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.inicio-google__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 1rem;
+  max-width: 920px;
+  margin: clamp(0.9rem, 2vw, 1.4rem) auto 0;
+  text-align: left;
+}
+
+.inicio-google__dato {
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border, #dadce0);
+  border-radius: var(--radius-m, 16px);
+  background: color-mix(in srgb, var(--surface, #fff) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.inicio-google__dato dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-muted, #5f6368);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.inicio-google__dato dd {
+  margin: 0;
+  color: var(--text, #1f1f1f);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.inicio-google__icono {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  color: var(--link, #1a73e8);
+}
+
+.inicio-google__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+.inicio-google__boton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease,
+    transform 200ms ease;
+}
+
+.inicio-google__boton:hover {
+  transform: translateY(-2px);
+}
+
+.inicio-google__boton:focus-visible {
+  outline: 3px solid var(--link, #1a73e8);
+  outline-offset: 3px;
+}
+
+.inicio-google__boton--principal {
+  background: var(--google-blue, #4285f4);
+  color: #fff;
+}
+
+.inicio-google__boton--principal:hover {
+  background: #1a73e8;
+}
+
+.inicio-google__boton--secundario {
+  border-color: var(--border, #dadce0);
+  background: var(--surface, #fff);
+  color: var(--text, #1f1f1f);
+}
+
+.inicio-google__boton--secundario:hover {
+  border-color: var(--link, #1a73e8);
+  color: var(--link, #1a73e8);
+}
+
+@keyframes inicio-google-halo {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+    opacity: 0.88;
+  }
+
+  100% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .inicio-google {
+    min-height: auto;
+    padding-block: clamp(2.5rem, 8vh, 4rem);
+  }
+
+  .inicio-google__datos {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-google__acciones {
+    flex-direction: column;
+  }
+
+  .inicio-google__boton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inicio-google__halo {
+    animation: none;
+  }
+
+  .inicio-google__boton {
+    transition: none;
+  }
+}
