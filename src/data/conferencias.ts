@@ -38,10 +38,12 @@ export interface Conferencia {
 // Cada conferencia tiene 3 espacios de imagen para el carrusel:
 //   public/images/conferencias/conferencia1.jpg, conferencia1-2.jpg, conferencia1-3.jpg
 // Si solo tienes una foto, deja una sola línea y el carrusel no hará autoplay.
-const fotos = (n: number, titulo: string): Imagen[] => [
-  { src: `/images/conferencias/conferencia${n}.jpg`, alt: `${titulo}: foto 1` },
-  { src: `/images/conferencias/conferencia${n}-2.jpg`, alt: `${titulo}: foto 2` },
-  { src: `/images/conferencias/conferencia${n}-3.jpg`, alt: `${titulo}: foto 3` },
+type DescripcionesFoto = readonly [string, string, string];
+
+const fotos = (n: number, descripciones: DescripcionesFoto): Imagen[] => [
+  { src: `/images/conferencias/conferencia${n}.jpg`, alt: descripciones[0] },
+  { src: `/images/conferencias/conferencia${n}-2.jpg`, alt: descripciones[1] },
+  { src: `/images/conferencias/conferencia${n}-3.jpg`, alt: descripciones[2] },
 ];
 
 export const conferencias: Conferencia[] = [
@@ -79,7 +81,11 @@ export const conferencias: Conferencia[] = [
     paraLlevar:
       'Perfiles que no vienen del software, como ingenieros civiles, pueden crear herramientas propias sin infraestructura compleja ni costos recurrentes de IA.',
     color: 'azul',
-    imagenes: fotos(1, 'Taller de automatización con AI Studio y Apps Script'),
+    imagenes: fotos(1, [
+      'Pablo Ardila Parra y Cesar Camilo Lopez posan juntos al terminar el taller de automatización.',
+      'Pablo Ardila Parra y Cesar Camilo Lopez presentan el flujo de automatización ante los asistentes.',
+      'Los talleristas explican una diapositiva sobre Google Sheets y Apps Script frente al grupo.',
+    ]),
     recurso: { etiqueta: 'Ver materiales', url: '' },
   },
   {
@@ -115,7 +121,11 @@ export const conferencias: Conferencia[] = [
     paraLlevar:
       'No basta con pedirle todo a un solo prompt. Dividir el trabajo en agentes pequeños con entradas y salidas fijas, ejecutarlos en paralelo y verificar en capas da automatizaciones más rápidas, confiables y listas para demanda real.',
     color: 'rojo',
-    imagenes: fotos(2, 'Taller de agentes en paralelo en Google Workspace'),
+    imagenes: fotos(2, [
+      'Ana Milena Alonso posa junto a una diapositiva con un código QR durante el taller de agentes.',
+      'Ana Milena Alonso presenta el ejercicio de agentes en paralelo ante los asistentes.',
+      'La tallerista muestra en pantalla una aplicación de Gemini mientras explica el flujo multiagente.',
+    ]),
     recurso: { etiqueta: 'Ver video', url: '' },
   },
   {
@@ -151,7 +161,11 @@ export const conferencias: Conferencia[] = [
     paraLlevar:
       'La IA acelera la producción 3D cuando se combina con contexto de calidad, referencias visuales y revisiones cortas. El criterio del creador sigue siendo el motor detrás del render final.',
     color: 'amarillo',
-    imagenes: fotos(3, 'Taller de escenas 3D con IA en Blender'),
+    imagenes: fotos(3, [
+      'Edwar Diaz posa frente a una diapositiva de cierre con los logos de GDG y Cognition.',
+      'Edwar Diaz explica cómo dar mejor contexto a un agente conectado a Blender.',
+      'Vista amplia del taller de Blender con Edwar Diaz frente a los asistentes.',
+    ]),
     recurso: { etiqueta: 'Ver diapositivas', url: '' },
   },
   {
@@ -159,8 +173,8 @@ export const conferencias: Conferencia[] = [
     orden: 4,
     tipo: 'Ponencia',
     titulo: 'El juez también se equivoca: lo que aprendimos evaluando agentes en producción con GEval y Claude',
-    horario: '14:45 – 15:25',
-    duracion: '40 min',
+    horario: '15:50 – 17:20',
+    duracion: '90 min',
     sala: 'Sala Nexus',
     conferencistas: [{ nombre: 'Ana Maria Rincon', rol: 'Machine Learning Engineer' }],
     resumen:
@@ -183,7 +197,11 @@ export const conferencias: Conferencia[] = [
     paraLlevar:
       'Construir agentes es solo la mitad del camino. La otra mitad es medirlos con trazabilidad, desconfiar sanamente de las evaluaciones automáticas y protegerlos frente a la manipulación de datos.',
     color: 'verde',
-    imagenes: fotos(4, 'Ponencia sobre evaluación de agentes con GEval y Claude'),
+    imagenes: fotos(4, [
+      'Retrato de una mujer en un jardín del campus, con vegetación al fondo.',
+      'Asistentes observan una ponencia sobre evaluación de agentes proyectada en dos pantallas.',
+      'Un ponente explica resultados de evaluación de agentes ante el público del auditorio.',
+    ]),
     recurso: { etiqueta: 'Ver materiales', url: '' },
   },
 ];

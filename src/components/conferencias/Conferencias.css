@@ -1,6 +1,26 @@
 .conferencias__encabezado {
-  max-width: 68ch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9rem, 22vw, 15rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
   margin-bottom: 2rem;
+}
+
+.conferencias__intro {
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.conferencias__marca-evento {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: end;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: #fff;
+  object-fit: contain;
 }
 
 .conferencias__sobrelinea {
@@ -65,7 +85,7 @@
   display: grid;
   min-width: 0;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
@@ -252,11 +272,26 @@
 }
 
 @media (max-width: 820px) {
+  .conferencias__encabezado {
+    grid-template-columns: minmax(0, 1fr) clamp(8rem, 25vw, 12rem);
+  }
+
   .conferencia {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .conferencia:nth-child(even) .conferencia__imagen {
     order: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .conferencias__encabezado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conferencias__marca-evento {
+    width: min(100%, 10rem);
+    justify-self: center;
   }
 }

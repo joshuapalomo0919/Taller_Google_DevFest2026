@@ -36,11 +36,18 @@ function IndiceConferencias() {
       console.warn(`No se encontró la conferencia "${id}".`);
       return;
     }
-    destino.scrollIntoView({
+
+    const altoNavbar = document.querySelector('.navbar')?.getBoundingClientRect().height ?? 0;
+    const altoIndice =
+      document.querySelector('.conferencias__indice')?.getBoundingClientRect().height ?? 0;
+    const espacio = 20;
+    const posicion = window.scrollY + destino.getBoundingClientRect().top;
+
+    window.scrollTo({
+      top: Math.max(0, posicion - altoNavbar - altoIndice - espacio),
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 'auto'
         : 'smooth',
-      block: 'start',
     });
   };
 
@@ -66,12 +73,21 @@ function Conferencias() {
     <section aria-labelledby="conferencias-titulo" className="conferencias" id="conferencias">
       <div className="app__contenedor">
         <header className="conferencias__encabezado">
-          <p className="conferencias__sobrelinea">Lo que aprendimos</p>
-          <h2 id="conferencias-titulo">Cuatro sesiones, cuatro perspectivas</h2>
-          <p>
-            Ideas prácticas sobre automatización, agentes, creatividad 3D y evaluación
-            responsable de inteligencia artificial.
-          </p>
+          <div className="conferencias__intro">
+            <p className="conferencias__sobrelinea">Lo que aprendimos</p>
+            <h2 id="conferencias-titulo">Cuatro sesiones, cuatro perspectivas</h2>
+            <p>
+              Ideas prácticas sobre automatización, agentes, creatividad 3D y evaluación
+              responsable de inteligencia artificial.
+            </p>
+          </div>
+          <img
+            alt="Logotipo de DevFest Bogotá y Google Developer Groups"
+            className="conferencias__marca-evento"
+            height="586"
+            src="/images/devfest-bogota.png"
+            width="586"
+          />
         </header>
 
         <IndiceConferencias />

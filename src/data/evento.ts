@@ -49,18 +49,30 @@ export const conclusion = {
   ],
   cierre:
     'Gracias a GDG Bogotá y a la Universidad de La Sabana por un día que nos dejó muchas ideas por construir.',
-  // Cuando tengas el video en YouTube, pega aquí el enlace de inserción:
-  // 'https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO'
-  videoUrl: '',
+  videoUrl: 'https://www.youtube-nocookie.com/embed/u9kzNNtolVk',
   videoTitulo: 'Video resumen de nuestra experiencia en el DevFest Bogotá 2026',
 };
 
-// Fotos del evento: public/images/galeria/galeria1.jpg, galeria2.jpg ...
-// Cambia TOTAL_FOTOS_GALERIA según cuántas subas.
-export const TOTAL_FOTOS_GALERIA = 12;
+// Descripciones visuales de las fotos en el mismo orden de la galería.
+const descripcionesGaleria = [
+  'Selfi de un asistente junto a cinco compañeros en el patio de la Universidad de La Sabana.',
+  'Patio de la Universidad de La Sabana con edificios de ladrillo, jardines y cielo nublado.',
+  'Asistentes siguen una presentación en un auditorio de la Universidad de La Sabana.',
+  'Fuente y jardines del campus vistos desde un sendero junto al lago.',
+  'Grupo de asistentes posa junto al pendón de Google Developer Group Bogotá.',
+  'Tres asistentes conversan alrededor de una mesa dentro de una sala del campus.',
+  'Edwar Diaz explica una diapositiva sobre contexto e iteración durante el taller de Blender.',
+  'Una conferencista presenta los talleres y sus requisitos ante el público.',
+  'Diapositiva del taller que compara un prompt vago con una especificación detallada.',
+  'Presentadores en el escenario dan la bienvenida al DevFest Bogotá 2026.',
+  'Vista panorámica del campus, sus jardines, el lago y el puente peatonal.',
+  'Edificio del campus reflejado en el lago bajo un cielo nublado.',
+];
+
+export const TOTAL_FOTOS_GALERIA = descripcionesGaleria.length;
 
 export const galeria = Array.from({ length: TOTAL_FOTOS_GALERIA }, (_, i) => ({
   src: `/images/galeria/galeria${i + 1}.jpg`,
-  alt: `Foto ${i + 1} de nuestra experiencia en el DevFest Bogotá 2026`,
+  alt: descripcionesGaleria[i],
   nombreArchivo: `galeria${i + 1}.jpg`,
 }));
